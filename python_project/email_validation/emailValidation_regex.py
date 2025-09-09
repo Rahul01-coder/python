@@ -1,0 +1,11 @@
+import re
+
+
+def is_valid_email(email):
+    pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+    return bool(re.match(pattern, email))
+
+# Test cases
+emails = ["test@example.com", "invalid-email", "user.name@domain.co", "user@domain", "user@.com"]
+for email in emails:
+    print(f"{email}: {'Valid' if is_valid_email(email) else 'Invalid'}")
